@@ -1,0 +1,79 @@
+@import '../../styles/main.scss';
+
+.productCarousel {
+    position: relative;
+    width: 100%;
+    padding: 0 clamp(10px, 4vw, 40px);
+
+    .carouselContainer {
+        overflow-x: hidden;
+        overflow-y: hidden;
+        scroll-behavior: smooth;
+        scroll-snap-type: x mandatory; // Mejor experiencia táctil
+        -webkit-overflow-scrolling: touch;
+        width: 100%;
+        
+        &::-webkit-scrollbar {
+            height: 6px;
+        }
+        
+        &::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        &::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 10px;
+        }
+    }
+
+    .carouselTrack {
+        display: flex;
+        flex-direction: row;
+        gap: clamp(1rem, 2.5vw, 2rem); 
+        padding: 0.5rem 0;
+    }
+
+    .carouselItem {
+        flex: 0 0 auto;
+        width: clamp(260px, 20vw + 100px, 100%);
+    }
+    .divButtons{
+        display: flex;
+        gap: 10px;
+        margin-bottom: 10px;
+        justify-content: end;
+        .arrow {
+            width: clamp(35px, 8vw, 45px);
+            height: clamp(35px, 8vw, 45px);
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            
+            &:hover {
+                background: #3498db;
+                border-color: #3498db;
+                color: white;
+            }
+            
+            &.arrowLeft {
+                left: 0px;
+            }
+            
+            &.arrowRight {
+                right: 0px;
+            }
+        }
+    }
+    
+}
